@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>โปรแกรมสุ่มตัวเลข</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 100px;
+        }
+        input, button {
+            padding: 8px;
+            margin: 5px;
+        }
+        #result {
+            font-size: 24px;
+            margin-top: 20px;
+            color: blue;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>โปรแกรมสุ่มตัวเลข</h1>
+
+    <input type="number" id="min" placeholder="ค่าต่ำสุด">
+    <input type="number" id="max" placeholder="ค่าสูงสุด">
+    <br>
+    <button onclick="generate()">สุ่มตัวเลข</button>
+
+    <div id="result"></div>
+
+    <script>
+        function generate() {
+            let min = parseInt(document.getElementById("min").value);
+            let max = parseInt(document.getElementById("max").value);
+
+            if (isNaN(min) || isNaN(max) || min > max) {
+                document.getElementById("result").innerHTML = "กรอกข้อมูลให้ถูกต้อง";
+                return;
+            }
+
+            let randomNumber = Math.floor(Math.random() * (max - min + 1)) + min;
+            document.getElementById("result").innerHTML = "ผลลัพธ์: " + randomNumber;
+        }
+    </script>
+
+</body>
+</html>
